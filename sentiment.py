@@ -20,6 +20,8 @@ import nltk
 import argparse
 import logging
 import string
+from security import safe_requests
+
 try:
     import urllib.parse as urlparse
 except ImportError:
@@ -344,7 +346,7 @@ class NewsHeadlineListener:
 
         try:
 
-            req = requests.get(url)
+            req = safe_requests.get(url)
             html = req.text
             soup = BeautifulSoup(html, 'html.parser')
             html = soup.findAll('h3')
@@ -388,7 +390,7 @@ def get_page_text(url):
 
     try:
         logger.debug(url)
-        req = requests.get(url)
+        req = safe_requests.get(url)
         html = req.text
         soup = BeautifulSoup(html, 'html.parser')
         html_p = soup.findAll('p')
@@ -588,7 +590,7 @@ def get_twitter_users_from_url(url):
         twitter_urls = ("http://twitter.com/", "http://www.twitter.com/",
                         "https://twitter.com/", "https://www.twitter.com/")
         # req_header = {'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Safari/604.1.38"}
-        req = requests.get(url)
+        req = safe_requests.get(url)
         html = req.text
         soup = BeautifulSoup(html, 'html.parser')
         html_links = []

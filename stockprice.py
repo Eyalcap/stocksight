@@ -23,6 +23,8 @@ from random import randint
 from config import elasticsearch_host, elasticsearch_port, elasticsearch_user, elasticsearch_password
 
 from sentiment import STOCKSIGHT_VERSION
+from security import safe_requests
+
 __version__ = STOCKSIGHT_VERSION
 
 # url to fetch stock price from, SYMBOL will be replaced with symbol from cli args
@@ -47,7 +49,7 @@ class GetStock:
                 url = re.sub("SYMBOL", symbol, url)
                 # get stock data (json) from url
                 try:
-                    r = requests.get(url)
+                    r = safe_requests.get(url)
                     data = r.json()
                 except (requests.HTTPError, requests.ConnectionError, requests.ConnectTimeout) as re:
                     logger.error("Exception: exception getting stock data from url caused by %s" % re)
