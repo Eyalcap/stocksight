@@ -47,7 +47,7 @@ class GetStock:
                 url = re.sub("SYMBOL", symbol, url)
                 # get stock data (json) from url
                 try:
-                    r = requests.get(url)
+                    r = requests.get(url, timeout=60)
                     data = r.json()
                 except (requests.HTTPError, requests.ConnectionError, requests.ConnectTimeout) as re:
                     logger.error("Exception: exception getting stock data from url caused by %s" % re)
