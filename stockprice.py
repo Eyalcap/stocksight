@@ -17,12 +17,13 @@ import argparse
 import logging
 import sys
 from elasticsearch import Elasticsearch
-from random import randint
 
 # import elasticsearch host
 from config import elasticsearch_host, elasticsearch_port, elasticsearch_user, elasticsearch_password
 
 from sentiment import STOCKSIGHT_VERSION
+import secrets
+
 __version__ = STOCKSIGHT_VERSION
 
 # url to fetch stock price from, SYMBOL will be replaced with symbol from cli args
@@ -169,7 +170,7 @@ if __name__ == '__main__':
 
     # print banner
     if not args.quiet:
-        c = randint(1, 4)
+        c = secrets.SystemRandom().randint(1, 4)
         if c == 1:
             color = '31m'
         elif c == 2:

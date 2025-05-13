@@ -20,6 +20,8 @@ import nltk
 import argparse
 import logging
 import string
+import secrets
+
 try:
     import urllib.parse as urlparse
 except ImportError:
@@ -30,7 +32,6 @@ from textblob import TextBlob
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 from bs4 import BeautifulSoup
 from elasticsearch import Elasticsearch
-from random import randint, randrange
 from datetime import datetime
 from newspaper import Article, ArticleException
 
@@ -240,7 +241,7 @@ class TweetStreamListener(StreamListener):
                         "sentiment": sentiment})
 
             # randomly sleep to stagger request time
-            time.sleep(randrange(2,5))
+            time.sleep(secrets.SystemRandom().randrange(2,5))
             return True
 
         except Exception as e:
@@ -251,14 +252,14 @@ class TweetStreamListener(StreamListener):
     def on_error(self, status_code):
         logger.error("Got an error with status code: %s (will try again later)" % status_code)
         # randomly sleep to stagger request time
-        time.sleep(randrange(2,30))
+        time.sleep(secrets.SystemRandom().randrange(2,30))
         return True
 
     # on timeout
     def on_timeout(self):
         logger.warning("Timeout... (will try again later)")
         # randomly sleep to stagger request time
-        time.sleep(randrange(2,30))
+        time.sleep(secrets.SystemRandom().randrange(2,30))
         return True
 
 
@@ -712,7 +713,7 @@ if __name__ == '__main__':
 
     # print banner
     if not args.quiet:
-        c = randint(1, 4)
+        c = secrets.SystemRandom().randint(1, 4)
         if c == 1:
             color = '31m'
         elif c == 2:
@@ -923,12 +924,12 @@ if __name__ == '__main__':
                         uid = str(user.id)
                         if uid not in useridlist:
                             useridlist.append(uid)
-                        time.sleep(randrange(2, 5))
+                        time.sleep(secrets.SystemRandom().randrange(2, 5))
                     except TweepError as te:
                         # sleep a bit in case twitter suspends us
                         logger.warning("Tweepy exception: twitter api error caused by: %s" % te)
                         logger.info("Sleeping for a random amount of time and retrying...")
-                        time.sleep(randrange(2,30))
+                        time.sleep(secrets.SystemRandom().randrange(2,30))
                         continue
                     except KeyboardInterrupt:
                         logger.info("Ctrl-c keyboard interrupt, exiting...")
