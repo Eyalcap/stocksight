@@ -344,7 +344,7 @@ class NewsHeadlineListener:
 
         try:
 
-            req = requests.get(url)
+            req = requests.get(url, timeout=60)
             html = req.text
             soup = BeautifulSoup(html, 'html.parser')
             html = soup.findAll('h3')
@@ -388,7 +388,7 @@ def get_page_text(url):
 
     try:
         logger.debug(url)
-        req = requests.get(url)
+        req = requests.get(url, timeout=60)
         html = req.text
         soup = BeautifulSoup(html, 'html.parser')
         html_p = soup.findAll('p')
@@ -434,7 +434,7 @@ def get_sentiment_from_url(text, sentimentURL):
 
     try:
         #logger.debug(text)
-        post = requests.post(sentimentURL, data=payload)
+        post = requests.post(sentimentURL, data=payload, timeout=60)
         #logger.debug(post.status_code)
         #logger.debug(post.text)
     except requests.exceptions.RequestException as re:
@@ -588,7 +588,7 @@ def get_twitter_users_from_url(url):
         twitter_urls = ("http://twitter.com/", "http://www.twitter.com/",
                         "https://twitter.com/", "https://www.twitter.com/")
         # req_header = {'User-Agent': "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_6) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Safari/604.1.38"}
-        req = requests.get(url)
+        req = requests.get(url, timeout=60)
         html = req.text
         soup = BeautifulSoup(html, 'html.parser')
         html_links = []
